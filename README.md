@@ -358,50 +358,31 @@ int main()
 			{
 				system("cls || clear");
     			char jogarnovamente;
-    		do
-    	{
-        	int g1[2] = {1,1};
-        	int g2[2] = {1,1};
+    			
+				do
+    {
+        		int g1[2] = {1,1};
+        		int g2[2] = {1,1};
+        		int escolha, exercito, alvo, quant;
 
-        	int escolha, exercito, alvo, quant;
+        		printf("\n-----------------------");
+        		printf("\n----- Gousmas War -----\n\n");
 
-        	printf("\n-----------------------");
-        	printf("\n----- Gousmas War -----\n\n");
-        	printf("* Neste jogo de estrategia, dois jogadores controlam criaturas chamadas Gousmas.");
-        	printf("\nSeu objetivo eh aumentar a furia do inimigo ate ele ser destruido, e contro-\nlar a propria furia para nao perder suas Gousmas.");
-        
-        	while(1)
-        {
-            if(g1[0] == -1 && g1[1] == -1) 
+        		while(1)
+   		{
+            while(1)
             {
-                printf("\nJogador 2 venceu!\n");
-                break;
-            }
-            if(g2[0] == -1 && g2[1] == -1)
-            {
-                printf("\nJogador 1 venceu!\n");
-                break;
-            }
-            do
-            {
-                printf("\n\n--- TURNO JOGADOR 1 ---\n\n");
+                printf("\n--- TURNO JOGADOR 1 ---\n\n");
 
                 if(g1[0] == -1)
-				{	 
-					printf("Gousma 1: Destruida!\n");
-				}
+                    printf("Gousma 1: Destruida!\n");
                 else
-				{ 
-					printf("Gousma 1: %d\n", g1[0]);
-				}
-				if(g1[1] == -1)
-				{ 
-					printf("Gousma 2: Destruida!\n");
-				}
+                    printf("Gousma 1: %d\n", g1[0]);
+
+                if(g1[1] == -1)
+                    printf("Gousma 2: Destruida!\n");
                 else
-				{ 
-					printf("Gousma 2: %d\n", g1[1]);
-				}
+                    printf("Gousma 2: %d\n", g1[1]);
 
                 printf("\n1 - Atacar\n2 - Dividir\n\n");
                 scanf("%d", &escolha);
@@ -430,31 +411,19 @@ int main()
 
                     g2[alvo] += g1[exercito];
 
+                    if(g1[0] > 5) g1[0] = -1;
+                    if(g1[1] > 5) g1[1] = -1;
+                    if(g2[0] > 5) g2[0] = -1;
+                    if(g2[1] > 5) g2[1] = -1;
+
+                    if(g2[0] == -1 && g2[1] == -1)
+                    {
+                        printf("\nJogador 1 venceu!\n");
+                        goto fim;
+                    }
+
                     printf("\nAtaque realizado!\n");
-                    
-                    if(g1[0] > 5)
-					{
-						printf("Sua Gousma 1 se destruiu!\n");
-    					g1[0] = -1;
-					}
-					
-					if(g1[1] > 5)
-					{
-    					printf("Sua Gousma 2 se destruiu!\n");
-    					g1[1] = -1;
-					}
-
-                    if(g2[0] > 5)
-                    {
-                        printf("Gousma 1 inimiga destruida!\n");
-                        g2[0] = -1;
-                    }
-
-                    if(g2[1] > 5)
-                    {
-                        printf("Gousma 2 inimiga destruida!\n");
-                        g2[1] = -1;
-                    }
+                    break;
                 }
                 else if(escolha == 2)
                 {
@@ -462,7 +431,7 @@ int main()
                     scanf("%d",&exercito);
                     exercito--;
 
-                    if(exercito < 0 || exercito > 1 || g1[exercito] <= 1)
+                    if(exercito < 0 || exercito > 1 || g1[exercito] == -1 || g1[exercito] <= 1)
                     {
                         printf("\nOpcao invalida!\n");
                         continue;
@@ -473,63 +442,49 @@ int main()
                     printf("Quantas furias transferir: ");
                     scanf("%d", &quant);
 
-                    if(quant > 0 && quant < g1[exercito])
-                    {
-                        g1[exercito] -= quant;
-
-                        if(g1[outra] == -1)
-                            g1[outra] = quant;
-                        else
-                            g1[outra] += quant;
-
-                        if(g1[0] > 5)
-                        {
-                            printf("Gousma 1 se destruiu!\n");
-                            g1[0] = -1;
-                        }
-
-                        if(g1[1] > 5)
-                        {
-                            printf("Gousma 2 se destruiu!\n");
-                            g1[1] = -1;
-                        }
-                    }
-                    else
+                    if(quant <= 0 || quant >= g1[exercito])
                     {
                         printf("\nQuantidade invalida!\n");
                         continue;
                     }
+
+                    g1[exercito] -= quant;
+
+                    if(g1[outra] == -1)
+                        g1[outra] = quant;
+                    else
+                        g1[outra] += quant;
+
+                    if(g1[0] > 5) g1[0] = -1;
+                    if(g1[1] > 5) g1[1] = -1;
+
+                    if(g2[0] == -1 && g2[1] == -1)
+                    {
+                        printf("\nJogador 1 venceu!\n");
+                        goto fim;
+                    }
+                    break;
                 }
                 else
                 {
                     printf("\nOpcao invalida!\n");
                     continue;
                 }
-                break;
-            } 
-			while(1);
-			
-            do
+            }
+            while(1)
             {
                 printf("\n--- TURNO JOGADOR 2 ---\n\n");
 
                 if(g2[0] == -1)
-				{ 
-					printf("Gousma 1: Destruida!\n");
-				}
+                    printf("Gousma 1: Destruida!\n");
                 else
-				{
-					printf("Gousma 1: %d\n", g2[0]);
-				}
-				if(g2[1] == -1)
-				{ 
-					printf("Gousma 2: Destruida!\n");
-				}
+                    printf("Gousma 1: %d\n", g2[0]);
+
+                if(g2[1] == -1)
+                    printf("Gousma 2: Destruida!\n");
                 else
-				{ 
-					printf("Gousma 2: %d\n", g2[1]);
-				}
-					
+                    printf("Gousma 2: %d\n", g2[1]);
+
                 printf("\n1 - Atacar\n2 - Dividir\n\n");
                 scanf("%d", &escolha);
 
@@ -557,31 +512,19 @@ int main()
 
                     g1[alvo] += g2[exercito];
 
+                    if(g1[0] > 5) g1[0] = -1;
+                    if(g1[1] > 5) g1[1] = -1;
+                    if(g2[0] > 5) g2[0] = -1;
+                    if(g2[1] > 5) g2[1] = -1;
+
+                    if(g1[0] == -1 && g1[1] == -1)
+                    {
+                        printf("\nJogador 2 venceu!\n");
+                        goto fim;
+                    }
+
                     printf("\nAtaque realizado!\n");
-                    
-                    if(g2[0] > 5)
-					{
-    					printf("Sua Gousma 1 se destruiu!\n");
-                        g2[0] = -1;
-					}
-
-					if(g2[1] > 5)
-					{
-    					printf("Sua Gousma 2 se destruiu!\n");
-    					g2[1] = -1;
-					}
-
-                    if(g1[0] > 5)
-                    {
-                        printf("Gousma 1 inimiga destruida!\n");
-                        g1[0] = -1;
-                    }
-
-                    if(g1[1] > 5)
-                    {
-                        printf("Gousma 2 inimiga destruida!\n");
-                        g1[1] = -1;
-                    }
+                    break;
                 }
                 else if(escolha == 2)
                 {
@@ -589,7 +532,7 @@ int main()
                     scanf("%d",&exercito);
                     exercito--;
 
-                    if(exercito < 0 || exercito > 1 || g2[exercito] <= 1)
+                    if(exercito < 0 || exercito > 1 || g2[exercito] == -1 || g2[exercito] <= 1)
                     {
                         printf("\nOpcao invalida!\n");
                         continue;
@@ -600,46 +543,45 @@ int main()
                     printf("Quantas furias transferir: ");
                     scanf("%d", &quant);
 
-                    if(quant > 0 && quant < g2[exercito])
-                    {
-                        g2[exercito] -= quant;
-
-                        if(g2[outra] == -1)
-                            g2[outra] = quant;
-                        else
-                            g2[outra] += quant;
-
-                        if(g2[0] > 5)
-                        {
-                            printf("Gousma 1 se destruiu!\n");
-                            g2[0] = -1;
-                        }
-
-                        if(g2[1] > 5)
-                        {
-                            printf("Gousma 2 se destruiu!\n");
-                            g2[1] = -1;
-                        }
-                    }
-                    else
+                    if(quant <= 0 || quant >= g2[exercito])
                     {
                         printf("\nQuantidade invalida!\n");
                         continue;
                     }
+
+                    g2[exercito] -= quant;
+
+                    if(g2[outra] == -1)
+                        g2[outra] = quant;
+                    else
+                        g2[outra] += quant;
+
+                    if(g2[0] > 5) g2[0] = -1;
+                    if(g2[1] > 5) g2[1] = -1;
+
+                    if(g1[0] == -1 && g1[1] == -1)
+                    {
+                        printf("\nJogador 2 venceu!\n");
+                        goto fim;
+                    }
+
+                    break;
                 }
                 else
                 {
                     printf("\nOpcao invalida!\n");
                     continue;
                 }
-                break;
-            } 
-			while(1);
+            }
         }
+
+        		fim:
+
         		printf("\nVoce concluiu o Gousmas War!\n");
         		printf("\nDeseja jogar novamente? (s/n): ");
         		scanf(" %c", &jogarnovamente);
-    	} 
+
+    } 		
 				while(jogarnovamente == 's' || jogarnovamente == 'S');
 
     			break;
